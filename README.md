@@ -174,3 +174,21 @@ Keep the tone:
 ## 📄 License
 
 MIT
+
+
+## API Reference
+
+Full API documentation is available at:
+
+- **Production**: https://thereisnospoon.example.com/api/docs
+- **Local dev**: `http://localhost:8080/v3/api-docs`
+
+### Quick Examples
+```bash
+# Get items
+curl -H 'Authorization: Bearer $TOKEN' https://thereisnospoon.example.com/api/v1/items
+
+# Create item
+curl -X POST -H 'Content-Type: application/json' \
+  -d '{"name":"test"}' https://thereisnospoon.example.com/api/v1/items
+```
