@@ -192,3 +192,33 @@ curl -H 'Authorization: Bearer $TOKEN' https://thereisnospoon.example.com/api/v1
 curl -X POST -H 'Content-Type: application/json' \
   -d '{"name":"test"}' https://thereisnospoon.example.com/api/v1/items
 ```
+
+
+## Scheduled Jobs
+
+thereisnospoon uses Spring `@Scheduled` for background tasks.
+
+### Built-in jobs
+| Job | Schedule | Purpose |
+|-----|----------|---------|
+| `cleanupExpiredTokens` | Every hour | Delete JWTs past TTL |
+| `archiveOldAuditLogs` | Daily 02:00 | Move audit logs to cold storage |
+| `sendWeeklyDigest` | Mon 09:00 | Email weekly activity summary |
+| `refreshFeatureFlags` | Every 5 min | Pull latest flag config |
+
+### Write a custom job
+```java
+@Component
+public class CustomJob {
+
+    @Scheduled(cron = "0 */15 * * * *")  // every 15 minutes
+    public void refreshCache() {
+        log.info("Cache refresh started");
+        // ...
+        log.info("Cache refresh completed");
+    }
+}
+```
+
+### HA mode
+On multi-instance deployments, use ShedLock or Quartz to prevent double-execution.
